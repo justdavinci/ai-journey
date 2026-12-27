@@ -1,13 +1,16 @@
 import { Suspense } from "react";
+import { GitHubCard } from "./github-card";
 
 async function GitHubUser() {
   const res = await fetch("https://api.github.com/users/justdavinci");
   const user = await res.json();
+  await new Promise((resolve) => {
+    setTimeout(resolve, 3000);
+  });
 
   return (
     <>
-      <h1 className="text-2xl font-bold">Hello, {user.name}</h1>
-      <p>Public repos: {user.public_repos}</p>
+      <GitHubCard user={{ name: user.name, repos: user.public_repos }} />
     </>
   );
 };
